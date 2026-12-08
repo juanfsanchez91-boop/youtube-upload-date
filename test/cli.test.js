@@ -73,7 +73,7 @@ test("--json output, key from EMBEDFINDER_API_KEY, --tz= form", async () => {
   ]);
 });
 
-test("no key: exit 1 and a message with the pricing page and the free web tool", async () => {
+test("no key: exit 1 and a message with the account page and the free web tool", async () => {
   const { io, lines, calls } = harness();
   const code = await run(["aqz-KE-bpKQ"], io);
   assert.equal(code, 1);
