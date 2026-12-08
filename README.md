@@ -31,7 +31,7 @@ Node.js 18 or newer. Zero dependencies. ESM, with TypeScript types included.
 
 ## API key
 
-This package calls the [Embedfinder API](https://embedfinder.com/docs), which needs an API key. API access is part of the Embedfinder **Premium** plan (10,000 lookups per month). Get a key at **[embedfinder.com/en/precios](https://embedfinder.com/en/precios)**, then either:
+This package calls the [Embedfinder API](https://embedfinder.com/docs), which needs an API key. **Every Embedfinder account gets one, including the free plan** (no card): 2 lookups per day, up to 10 a week. Paid plans raise the quota (up to 10,000 a month, see [embedfinder.com/en/precios](https://embedfinder.com/en/precios)). Sign up and copy your key from **[embedfinder.com/en/cuenta](https://embedfinder.com/en/cuenta)**, then either:
 
 ```bash
 export EMBEDFINDER_API_KEY=ef_xxxxxxxx      # read by both the CLI and the library
@@ -129,7 +129,7 @@ Every error is an `EmbedfinderError` with a stable `code`:
 | --- | --- | --- |
 | `no_key` | No key passed and `EMBEDFINDER_API_KEY` not set | Get a key at [embedfinder.com/en/precios](https://embedfinder.com/en/precios) |
 | `invalid_key` | The key is unknown | Copy it again from your Embedfinder account |
-| `plan_without_api` | The key's plan has no API access | API access is in the Premium plan |
+| `plan_without_api` | The key's plan has no API access | Should not happen: every plan includes the API |
 | `quota_exhausted` | No lookups left in your plan | [Add quota](https://embedfinder.com/en/precios) or wait for the next period |
 | `rate_limited` | More than 20 requests per minute | Wait `error.retryAfter` seconds (60) |
 | `video_unavailable` | Private, deleted or non-existent video | YouTube publishes no date for it |

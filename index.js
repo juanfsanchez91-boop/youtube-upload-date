@@ -10,6 +10,7 @@ export const DEFAULT_ENDPOINT = "https://embedfinder.com/api/v1/extraer";
 /** The Embedfinder API accepts at most 8 URLs per request. */
 export const MAX_URLS_PER_REQUEST = 8;
 export const PRICING_URL = "https://embedfinder.com/en/precios";
+export const ACCOUNT_URL = "https://embedfinder.com/en/cuenta";
 export const WEB_TOOL_URL = "https://embedfinder.com/en/tools/youtube-upload-date";
 
 const VERSION = "1.0.0";
@@ -70,7 +71,7 @@ function resolveKey(opts) {
 function noKeyError() {
   return new EmbedfinderError(
     "no_key",
-    `No Embedfinder API key. Pass --key (CLI) or { apiKey } (library), or set EMBEDFINDER_API_KEY. API keys come with the Embedfinder Premium plan: ${PRICING_URL} — without a key, use the free web tool: ${WEB_TOOL_URL}`,
+    `No Embedfinder API key. Pass --key (CLI) or { apiKey } (library), or set EMBEDFINDER_API_KEY. Every Embedfinder account gets a key, free plan included: ${ACCOUNT_URL} — without a key, use the free web tool: ${WEB_TOOL_URL}`,
   );
 }
 
@@ -81,7 +82,7 @@ function httpError(status, body, headers) {
   const meta = { status, apiCode };
   if (status === 401 && apiCode === "sin_clave") return Object.assign(noKeyError(), meta);
   if (status === 401) return new EmbedfinderError("invalid_key", `Unknown Embedfinder API key. Copy it again from your Embedfinder account, or get one at ${PRICING_URL}`, meta);
-  if (status === 403) return new EmbedfinderError("plan_without_api", `This key's plan does not include API access (the API is part of the Premium plan). Upgrade at ${PRICING_URL}`, meta);
+  if (status === 403) return new EmbedfinderError("plan_without_api", `This key's plan does not include API access See ${PRICING_URL}`, meta);
   if (status === 402) return new EmbedfinderError("quota_exhausted", `Your Embedfinder quota is used up. Each video counts as one extraction. Add quota at ${PRICING_URL}`, meta);
   if (status === 429) {
     const retryAfter = Number(headers?.get?.("retry-after")) || 60;
