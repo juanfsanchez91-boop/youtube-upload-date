@@ -1,0 +1,49 @@
+{
+  "name": "youtube-upload-date",
+  "version": "1.0.0",
+  "description": "Get the exact upload date and time (to the second, UTC) of any YouTube video or Short. Library + CLI, zero dependencies.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "youtube-upload-date": "bin/youtube-upload-date.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "youtube",
+    "upload date",
+    "publish date",
+    "youtube upload date",
+    "youtube publish date",
+    "shorts",
+    "youtube shorts",
+    "metadata",
+    "video metadata",
+    "timestamp",
+    "publishedAt",
+    "cli"
+  ],
+  "homepage": "https://embedfinder.com/en/tools/youtube-upload-date",
+  "author": "Embedfinder (https://embedfinder.com)",
+  "license": "MIT"
+}
