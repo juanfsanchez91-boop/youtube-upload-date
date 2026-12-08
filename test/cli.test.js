@@ -78,7 +78,7 @@ test("no key: exit 1 and a message with the account page and the free web tool",
   const code = await run(["aqz-KE-bpKQ"], io);
   assert.equal(code, 1);
   assert.equal(calls.length, 0);
-  assert.match(lines.err.join("\n"), /https:\/\/embedfinder\.com\/en\/precios/);
+  assert.match(lines.err.join("\n"), /https:\/\/embedfinder\.com\/en\/cuenta/);
   assert.match(lines.err.join("\n"), /https:\/\/embedfinder\.com\/en\/tools\/youtube-upload-date/);
 });
 

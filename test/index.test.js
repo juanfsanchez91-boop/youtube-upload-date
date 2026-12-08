@@ -91,7 +91,7 @@ test("no key: throws no_key without calling the API", async () => {
   delete process.env.EMBEDFINDER_API_KEY;
   try {
     const f = fakeFetch(() => ({ body: {} }));
-    await assert.rejects(getUploadDate("aqz-KE-bpKQ", { fetch: f }), (e) => e instanceof EmbedfinderError && e.code === "no_key" && /embedfinder\.com\/en\/precios/.test(e.message));
+    await assert.rejects(getUploadDate("aqz-KE-bpKQ", { fetch: f }), (e) => e instanceof EmbedfinderError && e.code === "no_key" && /embedfinder\.com\/en\/cuenta/.test(e.message));
     assert.equal(f.calls.length, 0);
   } finally {
     if (prev !== undefined) process.env.EMBEDFINDER_API_KEY = prev;
