@@ -45,5 +45,12 @@
   ],
   "homepage": "https://embedfinder.com/en/tools/youtube-upload-date",
   "author": "Embedfinder (https://embedfinder.com)",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanfsanchez91-boop/youtube-upload-date.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juanfsanchez91-boop/youtube-upload-date/issues"
+  }
 }
